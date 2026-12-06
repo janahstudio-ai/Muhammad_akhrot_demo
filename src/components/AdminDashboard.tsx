@@ -7,7 +7,17 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { Database, ExternalLink, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
+import {
+  AlertTriangle,
+  Check,
+  Copy,
+  Database,
+  ExternalLink,
+  Globe,
+  LogOut,
+  RefreshCw,
+  ShieldCheck,
+} from 'lucide-react';
 import { auth, googleProvider } from '../firebase/config';
 import {
   checkIsAdminUser,
@@ -38,7 +48,13 @@ interface AdminDashboardProps {
   onRefreshStorefront: () => Promise<void>;
 }
 
-function formatFirebaseAuthError(err: unknown, lang: Language): { message: string; isIframeOrPopup: boolean } {
+const FIREBASE_AUTH_SETTINGS_URL =
+  'https://console.firebase.google.com/project/gen-lang-client-0336928091/authentication/settings';
+
+function formatFirebaseAuthError(
+  err: unknown,
+  lang: Language
+): { message: string; isIframeOrPopup: boolean; isUnauthorizedDomain: boolean } {
   const code = (err as { code?: string })?.code || '';
   const raw = err instanceof Error ? err.message : String(err);
 
@@ -52,6 +68,7 @@ function formatFirebaseAuthError(err: unknown, lang: Language): { message: strin
   ) {
     return {
       isIframeOrPopup: true,
+      isUnauthorizedDomain: false,
       message:
         lang === 'ur'
           ? `براؤزر پاپ اپ یا آئی فریم پابندی کی وجہ سے لاگ ان مکمل نہیں ہو سکا (${code || 'popup'})۔ نیچے دیے گئے بٹن سے "نئی ٹیب میں ایڈمن کھولیں" یا "ری ڈائریکٹ لاگ ان" استعمال کریں۔`
@@ -59,18 +76,21 @@ function formatFirebaseAuthError(err: unknown, lang: Language): { message: strin
     };
   }
 
-  if (code === 'auth/unauthorized-domain') {
+  if (code === 'auth/unauthorized-domain' || raw.includes('auth/unauthorized-domain')) {
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
     return {
-      isIframeOrPopup: true,
+      isIframeOrPopup: false,
+      isUnauthorizedDomain: true,
       message:
         lang === 'ur'
-          ? `یہ ڈومین (${window.location.hostname}) فائر بیس Auth میں مجاز ڈومینز میں شامل نہیں ہے۔ براہِ کرم اسے Firebase Console -> Authentication -> Authorized Domains میں شامل کریں یا آفیشل ایپ لنک استعمال کریں۔`
-          : `Domain "${window.location.hostname}" is not listed in Firebase Authorized Domains. Add it in Firebase Console -> Authentication -> Settings -> Authorized domains.`,
+          ? `یہ ڈومین (${host}) فائر بیس Auth کی مجاز لسٹ (Authorized Domains) میں شامل نہیں ہے۔ نیچے دیے گئے لنک سے فائر بیس کنسول میں یہ ڈومین ایڈ کریں۔`
+          : `Domain "${host}" is not listed in Firebase Authorized Domains. Add it via the direct Firebase Console link below.`,
     };
   }
 
   return {
     isIframeOrPopup: false,
+    isUnauthorizedDomain: false,
     message: raw || 'Sign-in failed.',
   };
 }
@@ -87,6 +107,8 @@ export function AdminDashboard({
   const [isAdmin, setIsAdmin] = useState(false);
   const [authError, setAuthError] = useState('');
   const [showFallbackHint, setShowFallbackHint] = useState(false);
+  const [isUnauthorizedDomain, setIsUnauthorizedDomain] = useState(false);
+  const [copiedDomain, setCopiedDomain] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const [dataError, setDataError] = useState('');
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
@@ -130,6 +152,7 @@ export function AdminDashboard({
         const formatted = formatFirebaseAuthError(err, langRef.current);
         setAuthError(formatted.message);
         setShowFallbackHint(formatted.isIframeOrPopup);
+        setIsUnauthorizedDomain(formatted.isUnauthorizedDomain);
       }
     });
 
@@ -163,6 +186,7 @@ export function AdminDashboard({
 
   const handleSignIn = async () => {
     setAuthError('');
+    setIsUnauthorizedDomain(false);
     setSigningIn(true);
     try {
       await signInWithPopup(auth, googleProvider);
@@ -170,6 +194,7 @@ export function AdminDashboard({
       const formatted = formatFirebaseAuthError(err, lang);
       setAuthError(formatted.message);
       setShowFallbackHint(formatted.isIframeOrPopup);
+      setIsUnauthorizedDomain(formatted.isUnauthorizedDomain);
     } finally {
       setSigningIn(false);
     }
@@ -177,12 +202,14 @@ export function AdminDashboard({
 
   const handleRedirectSignIn = async () => {
     setAuthError('');
+    setIsUnauthorizedDomain(false);
     setSigningIn(true);
     try {
       await signInWithRedirect(auth, googleProvider);
     } catch (err) {
       const formatted = formatFirebaseAuthError(err, lang);
       setAuthError(formatted.message);
+      setIsUnauthorizedDomain(formatted.isUnauthorizedDomain);
       setSigningIn(false);
     }
   };
@@ -236,6 +263,91 @@ export function AdminDashboard({
               className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm text-start leading-relaxed"
             >
               {authError}
+            </div>
+          )}
+
+          {isUnauthorizedDomain && (
+            <div className="p-4 rounded-xl bg-amber-50/90 border border-amber-300 text-start space-y-3 text-xs sm:text-sm text-amber-950">
+              <div className="flex items-center gap-2 font-bold text-amber-900 text-sm">
+                <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+                <span>
+                  {lang === 'ur'
+                    ? 'فائر بیس میں لائیو ویب سائٹ کا ڈومین شامل کریں'
+                    : 'Authorize Website Domain in Firebase'}
+                </span>
+              </div>
+
+              <p className="text-xs text-[#18351E]/80 leading-relaxed">
+                {lang === 'ur'
+                  ? 'گوگل سیکیورٹی کے تحت آپ کی لائیو ویب سائٹ کا لنک فائر بیس کی مجاز فہرست (Authorized Domains) میں درج ہونا لازمی ہے۔ نیچے دیا گیا ڈومین کاپی کر کے فائر بیس کنسول میں شامل کریں:'
+                  : 'Firebase requires adding your live website domain to Authorized Domains before Google Sign-In can work. Copy your hostname below and add it in Firebase Console:'}
+              </p>
+
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white border border-amber-200">
+                <span className="font-mono font-bold text-xs text-[#075B20] break-all select-all" dir="ltr">
+                  {typeof window !== 'undefined' ? window.location.hostname : ''}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== 'undefined') {
+                      navigator.clipboard.writeText(window.location.hostname);
+                      setCopiedDomain(true);
+                      setTimeout(() => setCopiedDomain(false), 2000);
+                    }
+                  }}
+                  className="min-h-8 py-1 px-2.5 rounded-lg bg-[#EAF5E5] hover:bg-[#d8edd1] text-[#075B20] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
+                >
+                  {copiedDomain ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>
+                    {copiedDomain
+                      ? lang === 'ur'
+                        ? 'کاپی ہو گیا'
+                        : 'Copied'
+                      : lang === 'ur'
+                      ? 'کاپی کریں'
+                      : 'Copy'}
+                  </span>
+                </button>
+              </div>
+
+              <div className="space-y-1 text-xs text-[#18351E]/75 leading-relaxed">
+                <p className="font-semibold text-[#075B20]">
+                  {lang === 'ur' ? 'طریقہ کار:' : 'Steps:'}
+                </p>
+                <ol className="list-decimal list-inside space-y-1 ps-1">
+                  <li>
+                    {lang === 'ur'
+                      ? 'نیچے دیے گئے بٹن پر کلک کر کے فائر بیس کنسول کا Settings پیج کھولیں۔'
+                      : 'Click the button below to open Firebase Authentication Settings.'}
+                  </li>
+                  <li>
+                    {lang === 'ur'
+                      ? 'صفحے کے آخر میں "Authorized domains" سیکشن میں "Add domain" دبائیں۔'
+                      : 'Scroll down to "Authorized domains" and click "Add domain".'}
+                  </li>
+                  <li>
+                    {lang === 'ur'
+                      ? 'کاپی کیا ہوا ڈومین پیسٹ کریں اور "Add" پر کلک کریں۔'
+                      : 'Paste your copied hostname and click "Add".'}
+                  </li>
+                </ol>
+              </div>
+
+              <a
+                href={FIREBASE_AUTH_SETTINGS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-11 py-2 px-4 rounded-xl bg-[#8B542C] hover:bg-[#744523] text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <Globe className="w-4 h-4 shrink-0" />
+                <span>
+                  {lang === 'ur'
+                    ? 'فائر بیس کنسول (Authorized Domains) کھولیں'
+                    : 'Open Firebase Console Authorized Domains'}
+                </span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
             </div>
           )}
 
