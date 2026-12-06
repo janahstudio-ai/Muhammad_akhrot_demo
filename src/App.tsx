@@ -10,6 +10,7 @@ import { AboutView, ContactView } from './components/InfoViews';
 import { OrderConfirmedView } from './components/OrderConfirmedView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { TrackOrderView } from './components/TrackOrderView';
+import { WhatsAppFloatButton } from './components/WhatsAppFloatButton';
 import {
   DEFAULT_PAYMENT_ACCOUNTS,
   DEFAULT_PUBLIC_SETTINGS,
@@ -421,11 +422,15 @@ export default function App() {
         onBrowseCatalog={() => handleNavigate('catalog', { categorySlug: 'all' })}
       />
 
+      {view !== 'admin' && !cartOpen && (
+        <WhatsAppFloatButton lang={lang} whatsapp={publicSettings.whatsapp} />
+      )}
+
       {/* Add-to-Cart Feedback Toast */}
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#18351E] text-white px-5 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold whitespace-nowrap"
+          className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#18351E] text-white px-5 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold whitespace-nowrap leading-[1.9] overflow-visible"
         >
           {toastMsg}
         </div>

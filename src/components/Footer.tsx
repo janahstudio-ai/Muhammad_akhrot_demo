@@ -1,4 +1,4 @@
-import { ExternalLink, Lock, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Lock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { getText } from '../i18n/translations';
 import type { AppView, Language, PublicStoreSettings } from '../types';
 import { isSafeExternalLink } from '../utils/imageHelpers';
@@ -176,29 +176,24 @@ export function Footer({ lang, settings, onNavigate }: FooterProps) {
         </div>
       </div>
 
-      {/* Developer Promotional Credit Bar — Janah Studio */}
+      {/* Bottom Copyright & Subtle Developer Credit */}
       <div className="border-t border-white/10 bg-[#122917]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-white/75">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-white/65">
           <p className="leading-[2.0] overflow-visible">
-            {t.footer.rights} · {new Date().getFullYear()}
+            © {new Date().getFullYear()} {t.footer.rights}
           </p>
 
-          <a
-            href="https://janahstudio.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-colors"
-          >
-            <span className="text-[#EAF5E5]/90 leading-[1.9] overflow-visible">
-              {lang === 'ur'
-                ? 'ویب سائٹ و ڈیجیٹل ڈیزائن پارٹنر:'
-                : 'Designed & Built by'}
-            </span>
-            <strong className="text-[#38A923] font-bold tracking-wide" dir="ltr">
-              Janah Studio
-            </strong>
-            <ExternalLink className="w-3.5 h-3.5 text-[#EAF5E5]/80 shrink-0" />
-          </a>
+          <p className="leading-[2.0] overflow-visible">
+            {lang === 'ur' ? 'ڈویلپ بائے ' : 'Developed by '}
+            <a
+              href="https://janahstudio.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/85 hover:text-white underline decoration-white/30 underline-offset-4 transition-colors"
+            >
+              {lang === 'ur' ? 'جناح اسٹوڈیو' : 'Janah Studio'}
+            </a>
+          </p>
         </div>
       </div>
     </footer>
