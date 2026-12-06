@@ -109,27 +109,27 @@ export function AdminSettingsTab({
                 placeholder="Bank Name"
                 value={pay.bankName}
                 onChange={(e) => setPay({ ...pay, bankName: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 placeholder="Account Title"
                 value={pay.bankAccountTitle}
                 onChange={(e) => setPay({ ...pay, bankAccountTitle: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 dir="ltr"
                 placeholder="Account Number"
                 value={pay.bankAccountNumber}
                 onChange={(e) => setPay({ ...pay, bankAccountNumber: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 dir="ltr"
                 placeholder="IBAN"
                 value={pay.bankIban}
                 onChange={(e) => setPay({ ...pay, bankIban: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
             </div>
           </div>
@@ -149,14 +149,14 @@ export function AdminSettingsTab({
                 placeholder="Easypaisa Account Title"
                 value={pay.easypaisaTitle}
                 onChange={(e) => setPay({ ...pay, easypaisaTitle: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 dir="ltr"
                 placeholder="Easypaisa Mobile Number"
                 value={pay.easypaisaNumber}
                 onChange={(e) => setPay({ ...pay, easypaisaNumber: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
             </div>
           </div>
@@ -176,14 +176,14 @@ export function AdminSettingsTab({
                 placeholder="JazzCash Account Title"
                 value={pay.jazzcashTitle}
                 onChange={(e) => setPay({ ...pay, jazzcashTitle: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 dir="ltr"
                 placeholder="JazzCash Mobile Number"
                 value={pay.jazzcashNumber}
                 onChange={(e) => setPay({ ...pay, jazzcashNumber: e.target.value })}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
             </div>
           </div>
@@ -194,7 +194,7 @@ export function AdminSettingsTab({
         <button
           type="submit"
           disabled={saving}
-          className="h-11 px-6 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
+          className="min-h-11 py-2.5 px-6 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer leading-[1.9] overflow-visible"
         >
           {saving ? '...' : lang === 'ur' ? 'محفوظ کریں' : 'Save Payment Settings'}
         </button>
@@ -220,8 +220,8 @@ export function AdminSettingsTab({
         <div className="space-y-1.5">
           <p className="text-xs font-bold text-[#18351E]">Official Brand Logo (Preserved Aspect Ratio)</p>
           <div className="flex flex-wrap gap-2">
-            <label className="h-9 px-3 rounded-lg border border-[#075B20] text-[#075B20] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-              <Upload className="w-3.5 h-3.5" />
+            <label className="min-h-9 py-1.5 px-3 rounded-lg border border-[#075B20] text-[#075B20] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+              <Upload className="w-3.5 h-3.5 shrink-0" />
               <span>Upload Logo</span>
               <input
                 type="file"
@@ -235,7 +235,7 @@ export function AdminSettingsTab({
               placeholder="Or paste logo URL"
               value={pub.logoUrl}
               onChange={(e) => setPub({ ...pub, logoUrl: e.target.value })}
-              className="h-9 px-3 rounded-lg border border-[#18351E]/15 text-xs w-64"
+              className="min-h-9 py-1.5 px-3 rounded-lg border border-[#18351E]/15 text-xs w-full sm:w-64"
             />
           </div>
         </div>
@@ -249,7 +249,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.phone}
             onChange={(e) => setPub({ ...pub, phone: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -258,7 +258,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.whatsapp}
             onChange={(e) => setPub({ ...pub, whatsapp: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -267,7 +267,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.email}
             onChange={(e) => setPub({ ...pub, email: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -276,7 +276,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.facebookUrl}
             onChange={(e) => setPub({ ...pub, facebookUrl: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -285,7 +285,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.instagramUrl}
             onChange={(e) => setPub({ ...pub, instagramUrl: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -293,7 +293,7 @@ export function AdminSettingsTab({
           <select
             value={pub.defaultLanguage}
             onChange={(e) => setPub({ ...pub, defaultLanguage: e.target.value as 'ur' | 'en' })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           >
             <option value="ur">Urdu (Primary)</option>
             <option value="en">English</option>
@@ -310,7 +310,7 @@ export function AdminSettingsTab({
             min={0}
             value={pub.deliveryChargesPkr}
             onChange={(e) => setPub({ ...pub, deliveryChargesPkr: Number(e.target.value) })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -322,7 +322,7 @@ export function AdminSettingsTab({
             min={0}
             value={pub.freeDeliveryThresholdPkr}
             onChange={(e) => setPub({ ...pub, freeDeliveryThresholdPkr: Number(e.target.value) })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -332,7 +332,7 @@ export function AdminSettingsTab({
           <input
             value={pub.estimatedDeliveryNoteUr}
             onChange={(e) => setPub({ ...pub, estimatedDeliveryNoteUr: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -343,7 +343,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.estimatedDeliveryNoteEn}
             onChange={(e) => setPub({ ...pub, estimatedDeliveryNoteEn: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
       </div>
@@ -380,7 +380,7 @@ export function AdminSettingsTab({
           <input
             value={pub.heroHeadlineUr}
             onChange={(e) => setPub({ ...pub, heroHeadlineUr: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -389,7 +389,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.heroHeadlineEn}
             onChange={(e) => setPub({ ...pub, heroHeadlineEn: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -397,7 +397,7 @@ export function AdminSettingsTab({
           <input
             value={pub.heroSubtitleUr}
             onChange={(e) => setPub({ ...pub, heroSubtitleUr: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
         <div>
@@ -406,7 +406,7 @@ export function AdminSettingsTab({
             dir="ltr"
             value={pub.heroSubtitleEn}
             onChange={(e) => setPub({ ...pub, heroSubtitleEn: e.target.value })}
-            className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
       </div>
@@ -425,7 +425,7 @@ export function AdminSettingsTab({
       <button
         type="submit"
         disabled={saving}
-        className="h-11 px-6 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
+        className="min-h-11 py-2.5 px-6 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer leading-[1.9] overflow-visible"
       >
         {saving ? '...' : lang === 'ur' ? 'تمام ترتیبات محفوظ کریں' : 'Save Website Settings'}
       </button>

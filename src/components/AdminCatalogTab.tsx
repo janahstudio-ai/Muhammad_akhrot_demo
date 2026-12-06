@@ -219,16 +219,16 @@ export function AdminCatalogTab({
   if (mode === 'categories') {
     return (
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-bold text-[#18351E]">
             {lang === 'ur' ? 'اقسام کا انتظام' : 'Manage Categories'}
           </h2>
           <button
             type="button"
             onClick={openNewCategory}
-            className="h-10 px-4 rounded-lg bg-[#075B20] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-10 py-2 px-4 rounded-lg bg-[#075B20] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span>{lang === 'ur' ? 'نئی قسم شامل کریں' : 'Add Category'}</span>
           </button>
         </div>
@@ -303,7 +303,7 @@ export function AdminCatalogTab({
                   placeholder="Urdu Name (اردو نام)"
                   value={catNameUr}
                   onChange={(e) => setCatNameUr(e.target.value)}
-                  className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                  className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
                 />
                 <input
                   required
@@ -311,7 +311,7 @@ export function AdminCatalogTab({
                   placeholder="English Name"
                   value={catNameEn}
                   onChange={(e) => setCatNameEn(e.target.value)}
-                  className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                  className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
                 />
                 <input
                   required
@@ -319,28 +319,28 @@ export function AdminCatalogTab({
                   placeholder="slug (e.g. walnuts)"
                   value={catSlug}
                   onChange={(e) => setCatSlug(e.target.value)}
-                  className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                  className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
                 />
                 <input
                   type="number"
                   min={0}
                   value={catSortOrder}
                   onChange={(e) => setCatSortOrder(Number(e.target.value))}
-                  className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                  className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
                 />
               </div>
               <input
                 placeholder="Urdu Description"
                 value={catDescUr}
                 onChange={(e) => setCatDescUr(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 dir="ltr"
                 placeholder="English Description"
                 value={catDescEn}
                 onChange={(e) => setCatDescEn(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
 
               <label className="flex items-center gap-2 text-sm font-medium">
@@ -352,18 +352,18 @@ export function AdminCatalogTab({
                 <span>{lang === 'ur' ? 'اسٹور پر فعال دکھائیں' : 'Active on storefront'}</span>
               </label>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-wrap justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setCatModalOpen(false)}
-                  className="h-10 px-4 rounded-lg border border-[#18351E]/15 text-sm cursor-pointer"
+                  className="min-h-10 py-2 px-4 rounded-lg border border-[#18351E]/15 text-sm cursor-pointer"
                 >
                   {lang === 'ur' ? 'منسوخ' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="h-10 px-5 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
+                  className="min-h-10 py-2 px-5 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
                 >
                   {saving ? '...' : lang === 'ur' ? 'محفوظ کریں' : 'Save'}
                 </button>
@@ -378,16 +378,16 @@ export function AdminCatalogTab({
   // Products Mode
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-bold text-[#18351E]">
           {lang === 'ur' ? 'مصنوعات کا انتظام' : 'Manage Products'}
         </h2>
         <button
           type="button"
           onClick={openNewProduct}
-          className="h-10 px-4 rounded-lg bg-[#075B20] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          className="min-h-10 py-2 px-4 rounded-lg bg-[#075B20] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 shrink-0" />
           <span>{lang === 'ur' ? 'نئی پروڈکٹ شامل کریں' : 'Add Product'}</span>
         </button>
       </div>
@@ -401,9 +401,11 @@ export function AdminCatalogTab({
             <div className="w-24 h-20 rounded-lg overflow-hidden bg-[#FAFBF8] shrink-0">
               <SafeImage src={prod.images[0]} alt={prod.nameEn} className="w-full h-full object-cover" />
             </div>
-            <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#18351E] truncate">{prod.nameUr}</h3>
-              <p className="text-xs text-[#18351E]/65 truncate">{prod.nameEn}</p>
+            <div className="flex-1 min-w-0 overflow-visible">
+              <h3 className="font-bold text-sm text-[#18351E] leading-[2.0] overflow-visible">
+                {prod.nameUr}
+              </h3>
+              <p className="text-xs text-[#18351E]/65 overflow-visible">{prod.nameEn}</p>
               <p className="text-xs font-semibold text-[#075B20] tabular-nums mt-1">
                 From {prod.basePricePkr.toLocaleString()} PKR · Stock: {prod.totalStock}
                 {prod.isFeatured ? ' · Featured' : ''}
@@ -466,7 +468,7 @@ export function AdminCatalogTab({
                 <select
                   value={prodCategoryId}
                   onChange={(e) => setProdCategoryId(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                  className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -475,7 +477,7 @@ export function AdminCatalogTab({
                   ))}
                 </select>
               </div>
-              <div className="flex items-end gap-4 pb-2 text-xs font-semibold">
+              <div className="flex flex-wrap items-end gap-4 pb-2 text-xs font-semibold">
                 <label className="flex items-center gap-1.5">
                   <input
                     type="checkbox"
@@ -507,7 +509,7 @@ export function AdminCatalogTab({
                 placeholder="Urdu Product Name"
                 value={prodNameUr}
                 onChange={(e) => setProdNameUr(e.target.value)}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 required
@@ -515,20 +517,20 @@ export function AdminCatalogTab({
                 placeholder="English Product Name"
                 value={prodNameEn}
                 onChange={(e) => setProdNameEn(e.target.value)}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 placeholder="Origin (Urdu)"
                 value={prodOriginUr}
                 onChange={(e) => setProdOriginUr(e.target.value)}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
               <input
                 dir="ltr"
                 placeholder="Origin (English)"
                 value={prodOriginEn}
                 onChange={(e) => setProdOriginEn(e.target.value)}
-                className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
             </div>
 
@@ -566,8 +568,8 @@ export function AdminCatalogTab({
                 ))}
               </div>
               <div className="flex flex-wrap gap-2">
-                <label className="h-9 px-3 rounded-lg border border-[#075B20] text-[#075B20] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-                  <Upload className="w-3.5 h-3.5" />
+                <label className="min-h-9 py-1.5 px-3 rounded-lg border border-[#075B20] text-[#075B20] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                  <Upload className="w-3.5 h-3.5 shrink-0" />
                   <span>Upload Image</span>
                   <input type="file" accept="image/*" onChange={handleUploadProdImage} className="sr-only" />
                 </label>
@@ -576,7 +578,7 @@ export function AdminCatalogTab({
                   placeholder="Or paste image URL..."
                   value={newImageUrl}
                   onChange={(e) => setNewImageUrl(e.target.value)}
-                  className="flex-1 h-9 px-3 rounded-lg border border-[#18351E]/15 text-xs"
+                  className="flex-1 min-h-9 py-1.5 px-3 rounded-lg border border-[#18351E]/15 text-xs"
                 />
                 <button
                   type="button"
@@ -586,7 +588,7 @@ export function AdminCatalogTab({
                       setNewImageUrl('');
                     }
                   }}
-                  className="h-9 px-3 rounded-lg bg-[#EAF5E5] text-[#075B20] text-xs font-bold cursor-pointer"
+                  className="min-h-9 py-1.5 px-3 rounded-lg bg-[#EAF5E5] text-[#075B20] text-xs font-bold cursor-pointer"
                 >
                   Add URL
                 </button>
@@ -595,7 +597,7 @@ export function AdminCatalogTab({
 
             {/* Variants */}
             <div className="space-y-2 border-t border-[#18351E]/10 pt-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold text-[#075B20]">Package Sizes & Prices (PKR)</p>
                 <button
                   type="button"
@@ -612,7 +614,7 @@ export function AdminCatalogTab({
               </div>
               <div className="space-y-2">
                 {prodVariants.map((v, idx) => (
-                  <div key={idx} className="grid grid-cols-5 gap-2 items-center">
+                  <div key={idx} className="grid grid-cols-2 sm:grid-cols-5 gap-2 items-center">
                     <input
                       placeholder="Label Ur"
                       value={v.labelUr}
@@ -621,7 +623,7 @@ export function AdminCatalogTab({
                         copy[idx] = { ...v, labelUr: e.target.value };
                         setProdVariants(copy);
                       }}
-                      className="h-9 px-2 rounded border text-xs"
+                      className="min-h-9 py-1.5 px-2 rounded border text-xs"
                     />
                     <input
                       dir="ltr"
@@ -632,7 +634,7 @@ export function AdminCatalogTab({
                         copy[idx] = { ...v, labelEn: e.target.value };
                         setProdVariants(copy);
                       }}
-                      className="h-9 px-2 rounded border text-xs"
+                      className="min-h-9 py-1.5 px-2 rounded border text-xs"
                     />
                     <input
                       type="number"
@@ -644,7 +646,7 @@ export function AdminCatalogTab({
                         copy[idx] = { ...v, weightGrams: Number(e.target.value) };
                         setProdVariants(copy);
                       }}
-                      className="h-9 px-2 rounded border text-xs"
+                      className="min-h-9 py-1.5 px-2 rounded border text-xs"
                     />
                     <input
                       type="number"
@@ -656,9 +658,9 @@ export function AdminCatalogTab({
                         copy[idx] = { ...v, pricePkr: Number(e.target.value) };
                         setProdVariants(copy);
                       }}
-                      className="h-9 px-2 rounded border text-xs"
+                      className="min-h-9 py-1.5 px-2 rounded border text-xs"
                     />
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 col-span-2 sm:col-span-1">
                       <input
                         type="number"
                         min={0}
@@ -669,7 +671,7 @@ export function AdminCatalogTab({
                           copy[idx] = { ...v, stock: Number(e.target.value) };
                           setProdVariants(copy);
                         }}
-                        className="w-full h-9 px-2 rounded border text-xs"
+                        className="w-full min-h-9 py-1.5 px-2 rounded border text-xs"
                       />
                       {prodVariants.length > 1 && (
                         <button
@@ -690,18 +692,18 @@ export function AdminCatalogTab({
               <p className="text-xs text-red-700 bg-red-50 p-2.5 rounded-lg">{formError}</p>
             )}
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-wrap justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setProdModalOpen(false)}
-                className="h-10 px-4 rounded-lg border border-[#18351E]/15 text-sm cursor-pointer"
+                className="min-h-10 py-2 px-4 rounded-lg border border-[#18351E]/15 text-sm cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="h-10 px-6 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
+                className="min-h-10 py-2 px-6 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
               >
                 {saving ? '...' : 'Save Product'}
               </button>

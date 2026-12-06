@@ -6,7 +6,6 @@ import {
   getDocs,
   limit,
   onSnapshot,
-  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -61,7 +60,7 @@ export async function checkIsAdminUser(
   emailVerified: boolean
 ): Promise<boolean> {
   if (!emailVerified) return false;
-  if (email === 'janahstudio.ai@gmail.com') return true;
+  if ((email || '').toLowerCase() === 'janahstudio.ai@gmail.com') return true;
   try {
     const snap = await getDoc(doc(db, 'admins', uid));
     return snap.exists();
@@ -357,12 +356,20 @@ export async function fetchAdminProducts(): Promise<Product[]> {
   }
 }
 
+function getTimestampMs(val: unknown): number {
+  if (!val || typeof val !== 'object') return 0;
+  const obj = val as { toMillis?: () => number; seconds?: number };
+  if (typeof obj.toMillis === 'function') return obj.toMillis();
+  if (typeof obj.seconds === 'number') return obj.seconds * 1000;
+  return 0;
+}
+
 export async function fetchAdminOrders(): Promise<Order[]> {
   try {
-    const snap = await getDocs(
-      query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(100))
-    );
-    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, 'id'>) }));
+    const snap = await getDocs(query(collection(db, 'orders'), limit(100)));
+    return snap.docs
+      .map((d) => ({ id: d.id, ...(d.data() as Omit<Order, 'id'>) }))
+      .sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'orders');
   }

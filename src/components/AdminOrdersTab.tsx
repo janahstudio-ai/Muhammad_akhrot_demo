@@ -127,14 +127,14 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                 ? 'ٹریکنگ کوڈ، نام، فون یا شہر تلاش کریں...'
                 : 'Search tracking code, customer, phone, city...'
             }
-            className="w-full h-10 ps-9 pe-3 rounded-lg border border-[#18351E]/15 text-sm"
+            className="w-full min-h-10 py-2 ps-9 pe-3 rounded-lg border border-[#18351E]/15 text-sm"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'all' | OrderStatus)}
-          className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm bg-white"
+          className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm bg-white"
         >
           <option value="all">{lang === 'ur' ? 'تمام آرڈر اسٹیٹس' : 'All Order Statuses'}</option>
           {(Object.keys(t.statuses) as OrderStatus[]).map((st) => (
@@ -147,7 +147,7 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
         <select
           value={paymentFilter}
           onChange={(e) => setPaymentFilter(e.target.value as 'all' | PaymentStatus)}
-          className="h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm bg-white"
+          className="min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm bg-white"
         >
           <option value="all">
             {lang === 'ur' ? 'تمام ادائیگی اسٹیٹس' : 'All Payment Statuses'}
@@ -235,7 +235,7 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                   <button
                     type="button"
                     onClick={() => openEdit(order)}
-                    className="h-9 px-3.5 rounded-lg bg-[#075B20] text-white text-xs font-semibold hover:bg-[#054418] cursor-pointer"
+                    className="min-h-9 py-1.5 px-3.5 rounded-lg bg-[#075B20] text-white text-xs font-semibold hover:bg-[#054418] cursor-pointer leading-[1.9] overflow-visible"
                   >
                     {lang === 'ur' ? 'اسٹیٹس / ٹریکنگ اپ ڈیٹ' : 'Update Status & Tracking'}
                   </button>
@@ -247,18 +247,18 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                           type="button"
                           disabled={saving}
                           onClick={() => handleQuickVerify(order, 'verified')}
-                          className="h-9 px-3 rounded-lg bg-[#38A923] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                          className="min-h-9 py-1.5 px-3 rounded-lg bg-[#38A923] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer leading-[1.9] overflow-visible"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                           <span>{lang === 'ur' ? 'ادائیگی تصدیق' : 'Verify Payment'}</span>
                         </button>
                         <button
                           type="button"
                           disabled={saving}
                           onClick={() => handleQuickVerify(order, 'rejected')}
-                          className="h-9 px-3 rounded-lg border border-red-300 text-red-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                          className="min-h-9 py-1.5 px-3 rounded-lg border border-red-300 text-red-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer leading-[1.9] overflow-visible"
                         >
-                          <XCircle className="w-3.5 h-3.5" />
+                          <XCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{lang === 'ur' ? 'مسترد' : 'Reject'}</span>
                         </button>
                       </>
@@ -269,9 +269,9 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                       type="button"
                       disabled={receiptLoading}
                       onClick={() => handleViewReceipt(order)}
-                      className="h-9 px-3 rounded-lg border border-[#18351E]/20 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#EAF5E5] cursor-pointer"
+                      className="min-h-9 py-1.5 px-3 rounded-lg border border-[#18351E]/20 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#EAF5E5] cursor-pointer leading-[1.9] overflow-visible"
                     >
-                      <Eye className="w-3.5 h-3.5" />
+                      <Eye className="w-3.5 h-3.5 shrink-0" />
                       <span>{lang === 'ur' ? 'رسید دیکھیں' : 'View Receipt'}</span>
                     </button>
                   )}
@@ -281,9 +281,9 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                   type="button"
                   disabled={saving}
                   onClick={() => handleDeleteOrder(order)}
-                  className="h-9 px-3 rounded-lg text-xs text-red-700 hover:bg-red-50 inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-9 py-1.5 px-3 rounded-lg text-xs text-red-700 hover:bg-red-50 inline-flex items-center gap-1 cursor-pointer leading-[1.9] overflow-visible"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-3.5 h-3.5 shrink-0" />
                   <span>{lang === 'ur' ? 'حذف کریں' : 'Delete'}</span>
                 </button>
               </div>
@@ -317,7 +317,7 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                 <select
                   value={orderStatus}
                   onChange={(e) => setOrderStatus(e.target.value as OrderStatus)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                  className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
                 >
                   {(Object.keys(t.statuses) as OrderStatus[]).map((st) => (
                     <option key={st} value={st}>
@@ -334,7 +334,7 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                 <select
                   value={paymentStatus}
                   onChange={(e) => setPaymentStatus(e.target.value as PaymentStatus)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                  className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
                 >
                   {(Object.keys(t.paymentStatuses) as PaymentStatus[]).map((ps) => (
                     <option key={ps} value={ps}>
@@ -355,7 +355,7 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                 value={courierNoteUr}
                 onChange={(e) => setCourierNoteUr(e.target.value)}
                 placeholder="مثلاً: پارسل TCS کے ذریعے روانہ کر دیا گیا ہے"
-                className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
             </div>
 
@@ -372,15 +372,15 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                 value={courierNoteEn}
                 onChange={(e) => setCourierNoteEn(e.target.value)}
                 placeholder="e.g. Dispatched via TCS Tracking #..."
-                className="w-full h-10 px-3 rounded-lg border border-[#18351E]/15 text-sm"
+                className="w-full min-h-10 py-2 px-3 rounded-lg border border-[#18351E]/15 text-sm"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-wrap justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setEditingOrder(null)}
-                className="h-10 px-4 rounded-lg border border-[#18351E]/15 text-sm font-semibold cursor-pointer"
+                className="min-h-10 py-2 px-4 rounded-lg border border-[#18351E]/15 text-sm font-semibold cursor-pointer"
               >
                 {lang === 'ur' ? 'منسوخ' : 'Cancel'}
               </button>
@@ -388,7 +388,7 @@ export function AdminOrdersTab({ lang, orders, onRefresh }: AdminOrdersTabProps)
                 type="button"
                 disabled={saving}
                 onClick={handleSaveOrder}
-                className="h-10 px-5 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
+                className="min-h-10 py-2 px-5 rounded-lg bg-[#075B20] text-white text-sm font-bold cursor-pointer"
               >
                 {saving ? '...' : lang === 'ur' ? 'محفوظ کریں' : 'Save Update'}
               </button>

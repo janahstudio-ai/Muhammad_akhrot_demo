@@ -46,15 +46,15 @@ export function CatalogView({
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
+        <div className="overflow-visible">
           <h1
-            className={`text-2xl sm:text-3xl font-bold text-[#18351E] ${
-              lang === 'ur' ? 'font-urdu-display' : 'font-en-display'
+            className={`text-2xl sm:text-3xl font-bold text-[#18351E] overflow-visible ${
+              lang === 'ur' ? 'font-urdu-display leading-[2.3]' : 'font-en-display'
             }`}
           >
             {t.nav.allProducts}
           </h1>
-          <p className="text-sm text-[#18351E]/65 mt-1 tabular-nums">
+          <p className="text-sm text-[#18351E]/65 mt-1 tabular-nums leading-[2.0] overflow-visible">
             {filtered.length} {lang === 'ur' ? 'مصنوعات دستیاب' : 'products'}
           </p>
         </div>
@@ -67,17 +67,17 @@ export function CatalogView({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t.nav.searchPlaceholder}
-            className="w-full h-11 ps-10 pe-4 rounded-lg bg-white border border-[#18351E]/15 text-sm text-[#18351E] focus:outline-none focus:border-[#075B20]"
+            className="w-full min-h-11 py-2 ps-10 pe-4 rounded-xl bg-white border border-[#18351E]/15 text-sm text-[#18351E] focus:outline-none focus:border-[#075B20]"
           />
         </div>
       </div>
 
-      {/* Interactive Category Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      {/* Interactive Category Tabs (Flex-wrap + min-h + overflow-visible) */}
+      <div className="flex flex-wrap items-center gap-2 pb-1 overflow-visible">
         <button
           type="button"
           onClick={() => onSelectCategorySlug('all')}
-          className={`h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+          className={`min-h-10 py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer leading-[1.9] overflow-visible ${
             selectedCategorySlug === 'all'
               ? 'bg-[#075B20] text-white'
               : 'bg-white border border-[#18351E]/12 text-[#18351E] hover:bg-[#EAF5E5]'
@@ -91,7 +91,7 @@ export function CatalogView({
             key={cat.id}
             type="button"
             onClick={() => onSelectCategorySlug(cat.slug)}
-            className={`h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+            className={`min-h-10 py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer leading-[1.9] overflow-visible ${
               selectedCategorySlug === cat.slug
                 ? 'bg-[#075B20] text-white'
                 : 'bg-white border border-[#18351E]/12 text-[#18351E] hover:bg-[#EAF5E5]'
@@ -104,15 +104,17 @@ export function CatalogView({
 
       {/* Product Grid */}
       {filtered.length === 0 ? (
-        <div className="bg-white border border-[#18351E]/10 rounded-xl p-10 text-center space-y-3">
-          <p className="text-sm sm:text-base text-[#18351E]/75">{t.product.noResults}</p>
+        <div className="bg-white border border-[#18351E]/10 rounded-2xl p-10 text-center space-y-3">
+          <p className="text-sm sm:text-base text-[#18351E]/75 leading-[2.0] overflow-visible">
+            {t.product.noResults}
+          </p>
           <button
             type="button"
             onClick={() => {
               onSelectCategorySlug('all');
               onSearchChange('');
             }}
-            className="h-10 px-5 rounded-lg bg-[#075B20] text-white text-sm font-semibold cursor-pointer"
+            className="min-h-10 py-2 px-5 rounded-xl bg-[#075B20] text-white text-sm font-semibold cursor-pointer"
           >
             {t.product.allCategories}
           </button>

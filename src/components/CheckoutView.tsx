@@ -196,7 +196,7 @@ export function CheckoutView({
         <button
           type="button"
           onClick={onBrowseCatalog}
-          className="h-11 px-6 rounded-lg bg-[#075B20] text-white font-semibold text-sm cursor-pointer"
+          className="min-h-11 py-2 px-6 rounded-xl bg-[#075B20] text-white font-semibold text-sm cursor-pointer leading-[1.9] overflow-visible"
         >
           {t.cart.browseProducts}
         </button>
@@ -231,7 +231,7 @@ export function CheckoutView({
                   maxLength={120}
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
+                  className="w-full min-h-11 py-2 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export function CheckoutView({
                   placeholder="03XX-XXXXXXX"
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
+                  className="w-full min-h-11 py-2 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
                 />
               </div>
 
@@ -262,7 +262,7 @@ export function CheckoutView({
                   placeholder="03XX-XXXXXXX"
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
+                  className="w-full min-h-11 py-2 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
                 />
               </div>
 
@@ -279,7 +279,7 @@ export function CheckoutView({
                     setCity(found?.cities[0]?.en || '');
                     setCustomCity('');
                   }}
-                  className="w-full h-11 px-3 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
+                  className="w-full min-h-11 py-2 px-3 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
                 >
                   {availableProvinces.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -299,7 +299,7 @@ export function CheckoutView({
                     setCity(e.target.value);
                     setCustomCity('');
                   }}
-                  className="w-full h-11 px-3 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
+                  className="w-full min-h-11 py-2 px-3 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
                 >
                   {(selectedProvinceObj?.cities || []).map((c) => (
                     <option key={c.en} value={c.en}>
@@ -316,7 +316,7 @@ export function CheckoutView({
                   value={customCity}
                   onChange={(e) => setCustomCity(e.target.value)}
                   placeholder={t.checkout.customCity}
-                  className="w-full h-10 px-3.5 rounded-lg border border-[#18351E]/12 bg-white text-xs sm:text-sm focus:outline-none focus:border-[#075B20]"
+                  className="w-full min-h-10 py-2 px-3.5 rounded-lg border border-[#18351E]/12 bg-white text-xs sm:text-sm focus:outline-none focus:border-[#075B20]"
                 />
               </div>
 
@@ -343,7 +343,7 @@ export function CheckoutView({
                   maxLength={500}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
+                  className="w-full min-h-11 py-2 px-3.5 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm focus:outline-none focus:border-[#075B20]"
                 />
               </div>
             </div>
@@ -550,7 +550,7 @@ export function CheckoutView({
                       placeholder={t.checkout.transactionPlaceholder}
                       value={transactionRef}
                       onChange={(e) => setTransactionRef(e.target.value)}
-                      className="w-full h-11 px-3.5 rounded-lg border border-[#18351E]/15 bg-white text-sm focus:outline-none focus:border-[#075B20]"
+                      className="w-full min-h-11 py-2 px-3.5 rounded-lg border border-[#18351E]/15 bg-white text-sm focus:outline-none focus:border-[#075B20]"
                     />
                   </div>
 
@@ -559,8 +559,8 @@ export function CheckoutView({
                       {t.checkout.uploadReceipt}
                     </label>
                     <div className="flex flex-wrap items-center gap-3">
-                      <label className="h-10 px-4 rounded-lg border border-[#075B20] text-[#075B20] hover:bg-[#EAF5E5] text-xs font-semibold inline-flex items-center gap-2 cursor-pointer">
-                        <Upload className="w-4 h-4" />
+                      <label className="min-h-10 py-2 px-4 rounded-lg border border-[#075B20] text-[#075B20] hover:bg-[#EAF5E5] text-xs font-semibold inline-flex items-center gap-2 cursor-pointer leading-[1.9] overflow-visible">
+                        <Upload className="w-4 h-4 shrink-0" />
                         <span>{receiptFileName || t.checkout.uploadReceipt}</span>
                         <input
                           type="file"
@@ -583,17 +583,19 @@ export function CheckoutView({
                         </button>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#18351E]/60 mt-1">{t.checkout.uploadHint}</p>
+                    <p className="text-[11px] text-[#18351E]/60 mt-1 leading-[1.9] overflow-visible">
+                      {t.checkout.uploadHint}
+                    </p>
                     {receiptDataUrl && (
                       <img
                         src={receiptDataUrl}
                         alt="Receipt preview"
-                        className="mt-2 h-28 rounded-lg border border-[#18351E]/15 object-contain bg-white"
+                        className="mt-2 max-h-28 rounded-lg border border-[#18351E]/15 object-contain bg-white"
                       />
                     )}
                   </div>
 
-                  <p className="text-xs text-[#8B542C] font-medium">
+                  <p className="text-xs text-[#8B542C] font-medium leading-[2.0] overflow-visible">
                     {t.checkout.manualVerificationNote}
                   </p>
                 </div>
@@ -604,16 +606,18 @@ export function CheckoutView({
 
         {/* Right: Order Summary */}
         <aside className="lg:col-span-5 bg-white border border-[#18351E]/10 rounded-2xl p-5 sm:p-7 space-y-5 lg:sticky lg:top-24">
-          <h2 className="text-lg font-bold text-[#18351E]">{t.checkout.orderSummary}</h2>
+          <h2 className="text-lg font-bold text-[#18351E] leading-[2.0] overflow-visible">
+            {t.checkout.orderSummary}
+          </h2>
 
           <div className="space-y-3 max-h-80 overflow-y-auto pe-1">
             {items.map((item) => (
               <div
                 key={`${item.productId}-${item.variantIndex}`}
-                className="flex items-center justify-between gap-3 text-sm pb-3 border-b border-[#18351E]/8"
+                className="flex flex-wrap items-center justify-between gap-3 text-sm pb-3 border-b border-[#18351E]/8"
               >
-                <div className="min-w-0">
-                  <p className="font-semibold text-[#18351E] truncate">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-[#18351E] leading-[2.0] overflow-visible">
                     {lang === 'ur' ? item.nameUr : item.nameEn}
                   </p>
                   <p className="text-xs text-[#18351E]/60 tabular-nums">
@@ -653,7 +657,7 @@ export function CheckoutView({
           {errorMsg && (
             <div
               role="alert"
-              className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-medium"
+              className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-medium leading-[2.0] overflow-visible"
             >
               {errorMsg}
             </div>
@@ -662,7 +666,7 @@ export function CheckoutView({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full h-12 rounded-lg bg-[#075B20] hover:bg-[#054418] disabled:opacity-50 text-white font-bold text-sm sm:text-base transition-colors cursor-pointer"
+            className="w-full min-h-12 py-2.5 px-4 rounded-xl bg-[#075B20] hover:bg-[#054418] disabled:opacity-50 text-white font-bold text-sm sm:text-base transition-colors cursor-pointer leading-[1.9] overflow-visible"
           >
             {submitting ? t.checkout.placingOrder : t.checkout.placeOrder}
           </button>

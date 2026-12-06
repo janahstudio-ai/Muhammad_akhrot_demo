@@ -16,21 +16,35 @@
 
   html[dir="rtl"] body {
     font-family: "Gulzar", "Noto Nastaliq Urdu", system-ui, sans-serif;
-    line-height: 1.85;
+    line-height: 2.15;
+    overflow-x: clip;
   }
 
   html[dir="ltr"] body {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] button,
+  html[dir="rtl"] a,
+  html[dir="rtl"] input,
+  html[dir="rtl"] select,
+  html[dir="rtl"] textarea,
+  html[dir="rtl"] label {
+    line-height: 2.0;
+    overflow: visible;
   }
 
   .font-urdu-display {
     font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
-    line-height: 2.05;
+    line-height: 2.45;
+    overflow: visible;
   }
 
   .font-urdu-body {
     font-family: "Gulzar", "Noto Nastaliq Urdu", serif;
-    line-height: 1.85;
+    line-height: 2.15;
+    overflow: visible;
   }
 
   .font-en-display {

@@ -102,13 +102,13 @@ export function TrackOrderView({
           value={inputCode}
           onChange={(e) => setInputCode(e.target.value.toUpperCase())}
           placeholder={t.tracking.placeholder}
-          className="flex-1 h-12 px-4 rounded-lg border border-[#18351E]/15 bg-[#FAFBF8] text-sm font-semibold uppercase tracking-wider focus:outline-none focus:border-[#075B20]"
+          className="flex-1 min-h-12 py-2.5 px-4 rounded-xl border border-[#18351E]/15 bg-[#FAFBF8] text-sm font-semibold uppercase tracking-wider focus:outline-none focus:border-[#075B20]"
         />
         <button
           type="submit"
-          className="h-12 px-6 rounded-lg bg-[#075B20] hover:bg-[#054418] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          className="min-h-12 py-2.5 px-6 rounded-xl bg-[#075B20] hover:bg-[#054418] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 leading-[1.9] overflow-visible"
         >
-          <Search className="w-4 h-4" />
+          <Search className="w-4 h-4 shrink-0" />
           <span>{t.tracking.searchBtn}</span>
         </button>
       </form>

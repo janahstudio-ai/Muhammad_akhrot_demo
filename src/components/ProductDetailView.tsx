@@ -50,7 +50,6 @@ export function ProductDetailView({
   const estimatedDeliveryNote =
     lang === 'ur' ? settings.estimatedDeliveryNoteUr : settings.estimatedDeliveryNoteEn;
 
-  // Inject Product Schema.org structured data for SEO
   const productLdJson = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -76,9 +75,9 @@ export function ProductDetailView({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#075B20] hover:underline cursor-pointer mb-6"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#075B20] hover:underline cursor-pointer mb-6 leading-[2.0] overflow-visible"
         >
-          <BackArrow className="w-4 h-4" />
+          <BackArrow className="w-4 h-4 shrink-0" />
           <span>{t.product.backToCatalog}</span>
         </button>
 
@@ -96,13 +95,13 @@ export function ProductDetailView({
             </div>
 
             {product.images.length > 1 && (
-              <div className="flex items-center gap-3 overflow-x-auto pb-1">
+              <div className="flex flex-wrap items-center gap-3 pb-1">
                 {product.images.map((img, idx) => (
                   <button
                     key={`${img}-${idx}`}
                     type="button"
                     onClick={() => setSelectedImgIdx(idx)}
-                    className={`w-20 h-16 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer transition-all ${
+                    className={`w-20 h-16 rounded-xl overflow-hidden border-2 shrink-0 cursor-pointer transition-all ${
                       selectedImgIdx === idx
                         ? 'border-[#075B20]'
                         : 'border-[#18351E]/10 opacity-75 hover:opacity-100'
@@ -120,9 +119,9 @@ export function ProductDetailView({
           </div>
 
           {/* Right: Contiguous Purchase Module */}
-          <div className="lg:col-span-6 bg-white border border-[#18351E]/10 rounded-2xl p-5 sm:p-8 space-y-6">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#18351E]/65">
+          <div className="lg:col-span-6 bg-white border border-[#18351E]/10 rounded-2xl p-5 sm:p-8 space-y-6 overflow-visible">
+            <div className="space-y-2 overflow-visible">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#18351E]/65 leading-[1.9] overflow-visible">
                 {origin && (
                   <>
                     <span>
@@ -149,26 +148,26 @@ export function ProductDetailView({
               </div>
 
               <h1
-                className={`text-2xl sm:text-3xl font-bold text-[#18351E] ${
-                  lang === 'ur' ? 'font-urdu-display leading-[1.8]' : 'font-en-display leading-snug'
+                className={`text-2xl sm:text-3xl font-bold text-[#18351E] overflow-visible ${
+                  lang === 'ur' ? 'font-urdu-display leading-[2.35]' : 'font-en-display leading-snug'
                 }`}
               >
                 {displayName}
               </h1>
-              <p className="text-sm text-[#18351E]/60">{secondaryName}</p>
+              <p className="text-sm text-[#18351E]/60 overflow-visible">{secondaryName}</p>
             </div>
 
             <div className="text-2xl sm:text-3xl font-bold text-[#075B20] tabular-nums">
               {price.toLocaleString()} <span className="text-base font-semibold">{t.product.pkr}</span>
             </div>
 
-            <p className="text-sm sm:text-base text-[#18351E]/80 leading-relaxed whitespace-pre-line">
+            <p className="text-sm sm:text-base text-[#18351E]/85 leading-[2.15] whitespace-pre-line overflow-visible">
               {displayDesc}
             </p>
 
             {/* Package Weight Selector */}
-            <div className="space-y-2.5">
-              <label className="block text-sm font-semibold text-[#18351E]">
+            <div className="space-y-2.5 overflow-visible">
+              <label className="block text-sm font-semibold text-[#18351E] leading-[2.0] overflow-visible">
                 {t.product.selectWeight}
               </label>
               <div className="flex flex-wrap gap-2">
@@ -183,7 +182,7 @@ export function ProductDetailView({
                         setSelectedVariantIdx(idx);
                         setQuantity(1);
                       }}
-                      className={`h-11 px-4 rounded-lg text-sm font-semibold border transition-colors cursor-pointer ${
+                      className={`min-h-11 py-2 px-4 rounded-xl text-sm font-semibold border transition-colors cursor-pointer leading-[1.9] overflow-visible ${
                         active
                           ? 'bg-[#075B20] border-[#075B20] text-white'
                           : 'bg-[#FAFBF8] border-[#18351E]/15 text-[#18351E] hover:border-[#075B20]'
@@ -197,23 +196,27 @@ export function ProductDetailView({
             </div>
 
             {/* Quantity Stepper */}
-            <div className="flex items-center gap-4">
-              <span className="text-sm font-semibold text-[#18351E]">{t.product.quantity}:</span>
-              <div className="inline-flex items-center border border-[#18351E]/15 rounded-lg bg-[#FAFBF8]">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="text-sm font-semibold text-[#18351E] leading-[2.0] overflow-visible">
+                {t.product.quantity}:
+              </span>
+              <div className="inline-flex items-center border border-[#18351E]/15 rounded-xl bg-[#FAFBF8]">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="w-10 h-10 flex items-center justify-center text-[#18351E] hover:bg-[#EAF5E5] rounded-s-lg cursor-pointer"
+                  className="min-w-10 min-h-10 p-2 flex items-center justify-center text-[#18351E] hover:bg-[#EAF5E5] rounded-s-xl cursor-pointer"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-12 text-center text-sm font-bold tabular-nums">{quantity}</span>
+                <span className="min-w-12 text-center text-sm font-bold tabular-nums">
+                  {quantity}
+                </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(Math.max(1, variantStock), q + 1))}
                   aria-label="Increase quantity"
-                  className="w-10 h-10 flex items-center justify-center text-[#18351E] hover:bg-[#EAF5E5] rounded-e-lg cursor-pointer"
+                  className="min-w-10 min-h-10 p-2 flex items-center justify-center text-[#18351E] hover:bg-[#EAF5E5] rounded-e-xl cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -221,12 +224,12 @@ export function ProductDetailView({
             </div>
 
             {/* Primary Buy Actions */}
-            <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <button
                 type="button"
                 disabled={variantStock <= 0}
                 onClick={() => onAddToCart(product, selectedVariantIdx, quantity)}
-                className="h-11 px-4 rounded-xl border border-[#075B20] bg-[#EAF5E5]/60 text-[#075B20] hover:bg-[#EAF5E5] disabled:opacity-40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="flex-1 min-w-[140px] min-h-11 py-2.5 px-4 rounded-xl border border-[#075B20] bg-[#EAF5E5]/60 text-[#075B20] hover:bg-[#EAF5E5] disabled:opacity-40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer leading-[1.9] overflow-visible"
               >
                 <ShoppingCart className="w-4 h-4 shrink-0" />
                 <span>{t.product.addToCart}</span>
@@ -236,16 +239,16 @@ export function ProductDetailView({
                 type="button"
                 disabled={variantStock <= 0}
                 onClick={() => onBuyNow(product, selectedVariantIdx, quantity)}
-                className="h-11 px-4 rounded-xl bg-[#075B20] hover:bg-[#054418] text-white disabled:opacity-40 font-bold text-xs sm:text-sm flex items-center justify-center transition-colors cursor-pointer"
+                className="flex-1 min-w-[140px] min-h-11 py-2.5 px-4 rounded-xl bg-[#075B20] hover:bg-[#054418] text-white disabled:opacity-40 font-bold text-xs sm:text-sm flex items-center justify-center transition-colors cursor-pointer leading-[1.9] overflow-visible"
               >
                 {t.product.buyNow}
               </button>
             </div>
 
             {/* Delivery Information */}
-            <div className="pt-4 border-t border-[#18351E]/10 space-y-1.5 text-xs sm:text-sm text-[#18351E]/80">
+            <div className="pt-4 border-t border-[#18351E]/10 space-y-1.5 text-xs sm:text-sm text-[#18351E]/80 leading-[2.0] overflow-visible">
               <div className="flex items-center gap-2 font-semibold text-[#075B20]">
-                <Truck className="w-4 h-4" />
+                <Truck className="w-4 h-4 shrink-0" />
                 <span>{t.product.deliveryInfo}</span>
               </div>
               <p className="tabular-nums">
@@ -272,8 +275,8 @@ export function ProductDetailView({
       {relatedProducts.length > 0 && (
         <section className="space-y-6 pt-6 border-t border-[#18351E]/10">
           <h2
-            className={`text-xl sm:text-2xl font-bold text-[#18351E] ${
-              lang === 'ur' ? 'font-urdu-display' : 'font-en-display'
+            className={`text-xl sm:text-2xl font-bold text-[#18351E] overflow-visible ${
+              lang === 'ur' ? 'font-urdu-display leading-[2.3]' : 'font-en-display'
             }`}
           >
             {t.product.relatedProducts}

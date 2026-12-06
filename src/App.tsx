@@ -176,6 +176,12 @@ export default function App() {
       setSelectedCategorySlug(opts.categorySlug);
     }
     setView(nextView);
+    try {
+      const nextUrl = nextView === 'home' ? '/' : `/?view=${nextView}`;
+      window.history.replaceState(null, '', nextUrl);
+    } catch {
+      // ignore history errors
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -281,7 +287,7 @@ export default function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFBF8] text-[#18351E] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FAFBF8] text-[#18351E] overflow-x-clip">
       <Header
         lang={lang}
         onToggleLang={handleToggleLang}
