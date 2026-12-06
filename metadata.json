@@ -1,0 +1,6 @@
+{
+  "name": "Muhammad Agri Business",
+  "description": "Urdu-first Pakistani agricultural and natural food e-commerce storefront specializing in walnuts, dry fruits, and farm produce with nationwide COD and manual payment verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
